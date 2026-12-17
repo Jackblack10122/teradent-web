@@ -17,10 +17,30 @@ body {
   background-color: var(--color-obsidian);
   color: #f8fafc;
   font-family: var(--font-sans);
+  overflow-x: hidden;
 }
 
 .gold-text-gradient {
   background: linear-gradient(135deg, #f3e2ad 0%, #d4af5a 48%, #9f792c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
